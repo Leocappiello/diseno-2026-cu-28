@@ -1,0 +1,381 @@
+[
+    {
+        "fecha": "2026-01-15",
+        "numeroBolsin": "BOL001",
+        "numeroPrecinto": "PREC001",
+        "peso": 25.5,
+        "comisionMedica": {
+            "codigo": "CM001",
+            "nombre": "OSDE",
+            "direccion": "Av. Santa Fe 1234, Buenos Aires",
+            "email": "contacto@osde.com",
+            "telefono": "+54 11 4000-0000"
+        },
+        "cambioEstadoBolsin": [
+            {
+                "fechaHoraInicio": "2026-01-15T08:00:00",
+                "fechaHoraFin": "",
+                "estado": { "nombre": "ENVIADO" }
+            }
+        ],
+        "remitos": [
+            {
+                "fecha": "2026-01-15",
+                "numero": 1001,
+                "estado": { "nombre": "ENVIADO" },
+                "detallesRemito": [
+                    {
+                        "areaCMCDestino": "Área Médica",
+                        "documentacion": {
+                            "asunto": "Solicitud de cobertura médica",
+                            "fechaPase": "2026-01-14",
+                            "numero": "DOC001",
+                            "tipoDocumento": { "nombre": "Solicitud" },
+                            "cambioEstado": {
+                                "fechaHoraInicio": "2026-01-14T10:00:00",
+                                "fechaHoraFin": "",
+                                "estado": { "nombre": "ENVIADO" }
+                            }
+                        }
+                    },
+                    {
+                        "areaCMCDestino": "Área Administrativa",
+                        "documentacion": {
+                            "asunto": "Autorización de práctica",
+                            "fechaPase": "2026-01-14",
+                            "numero": "DOC002",
+                            "tipoDocumento": { "nombre": "Autorización" },
+                            "cambioEstado": {
+                                "fechaHoraInicio": "2026-01-14T11:00:00",
+                                "fechaHoraFin": "",
+                                "estado": { "nombre": "ENVIADO" }
+                            }
+                        }
+                    }
+                ]
+            },
+            {
+                "fecha": "2026-01-15",
+                "numero": 1002,
+                "estado": { "nombre": "ENVIADO" },
+                "detallesRemito": [
+                    {
+                        "areaCMCDestino": "Área Médica",
+                        "documentacion": {
+                            "asunto": "Informe de auditoría",
+                            "fechaPase": "2026-01-14",
+                            "numero": "DOC003",
+                            "tipoDocumento": { "nombre": "Informe" },
+                            "cambioEstado": {
+                                "fechaHoraInicio": "2026-01-14T12:00:00",
+                                "fechaHoraFin": "",
+                                "estado": { "nombre": "ENVIADO" }
+                            }
+                        }
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "fecha": "2026-01-16",
+        "numeroBolsin": "BOL002",
+        "numeroPrecinto": "PREC002",
+        "peso": 30.0,
+        "comisionMedica": {
+            "codigo": "CM002",
+            "nombre": "IOMA",
+            "direccion": "Calle 50 567, La Plata",
+            "email": "info@ioma.gba.gov.ar",
+            "telefono": "+54 221 4224-4224"
+        },
+        "cambioEstadoBolsin": [
+            {
+                "fechaHoraInicio": "2026-01-16T08:30:00",
+                "fechaHoraFin": "",
+                "estado": { "nombre": "ENVIADO" }
+            }
+        ],
+        "remitos": [
+            {
+                "fecha": "2026-01-16",
+                "numero": 2001,
+                "estado": { "nombre": "ENVIADO" },
+                "detallesRemito": [
+                    {
+                        "areaCMCDestino": "Área Médica",
+                        "documentacion": {
+                            "asunto": "Derivación a especialista",
+                            "fechaPase": "2026-01-15",
+                            "numero": "DOC004",
+                            "tipoDocumento": { "nombre": "Derivación" },
+                            "cambioEstado": {
+                                "fechaHoraInicio": "2026-01-15T09:00:00",
+                                "fechaHoraFin": "",
+                                "estado": { "nombre": "ENVIADO" }
+                            }
+                        }
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "fecha": "2026-01-17",
+        "numeroBolsin": "BOL003",
+        "numeroPrecinto": "PREC003",
+        "peso": 28.3,
+        "comisionMedica": {
+            "codigo": "CM003",
+            "nombre": "PAMI",
+            "direccion": "Paseo Colón 901, Buenos Aires",
+            "email": "consultas@pami.org.ar",
+            "telefono": "+54 11 6349-4000"
+        },
+        "cambioEstadoBolsin": [
+            {
+                "fechaHoraInicio": "2026-01-17T09:00:00",
+                "fechaHoraFin": "",
+                "estado": { "nombre": "ENVIADO" }
+            }
+        ],
+        "remitos": [
+            {
+                "fecha": "2026-01-17",
+                "numero": 3001,
+                "estado": { "nombre": "ENVIADO" },
+                "detallesRemito": [
+                    {
+                        "areaCMCDestino": "Área Administrativa",
+                        "documentacion": {
+                            "asunto": "Solicitud de reintegro",
+                            "fechaPase": "2026-01-16",
+                            "numero": "DOC005",
+                            "tipoDocumento": { "nombre": "Solicitud" },
+                            "cambioEstado": {
+                                "fechaHoraInicio": "2026-01-16T10:00:00",
+                                "fechaHoraFin": "",
+                                "estado": { "nombre": "ENVIADO" }
+                            }
+                        }
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "fecha": "2026-01-18",
+        "numeroBolsin": "BOL004",
+        "numeroPrecinto": "PREC004",
+        "peso": 32.7,
+        "comisionMedica": {
+            "codigo": "CM001",
+            "nombre": "OSDE",
+            "direccion": "Av. Santa Fe 1234, Buenos Aires",
+            "email": "contacto@osde.com",
+            "telefono": "+54 11 4000-0000"
+        },
+        "cambioEstadoBolsin": [
+            {
+                "fechaHoraInicio": "2026-01-18T07:30:00",
+                "fechaHoraFin": "",
+                "estado": { "nombre": "ENVIADO" }
+            }
+        ],
+        "remitos": [
+            {
+                "fecha": "2026-01-18",
+                "numero": 4001,
+                "estado": { "nombre": "ENVIADO" },
+                "detallesRemito": [
+                    {
+                        "areaCMCDestino": "Área Médica",
+                        "documentacion": {
+                            "asunto": "Historia clínica",
+                            "fechaPase": "2026-01-17",
+                            "numero": "DOC006",
+                            "tipoDocumento": { "nombre": "Historia Clínica" },
+                            "cambioEstado": {
+                                "fechaHoraInicio": "2026-01-17T08:00:00",
+                                "fechaHoraFin": "",
+                                "estado": { "nombre": "ENVIADO" }
+                            }
+                        }
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "fecha": "2026-01-19",
+        "numeroBolsin": "BOL005",
+        "numeroPrecinto": "PREC005",
+        "peso": 26.2,
+        "comisionMedica": {
+            "codigo": "CM002",
+            "nombre": "IOMA",
+            "direccion": "Calle 50 567, La Plata",
+            "email": "info@ioma.gba.gov.ar",
+            "telefono": "+54 221 4224-4224"
+        },
+        "cambioEstadoBolsin": [
+            {
+                "fechaHoraInicio": "2026-01-19T08:15:00",
+                "fechaHoraFin": "",
+                "estado": { "nombre": "ENVIADO" }
+            }
+        ],
+        "remitos": [
+            {
+                "fecha": "2026-01-19",
+                "numero": 5001,
+                "estado": { "nombre": "ENVIADO" },
+                "detallesRemito": [
+                    {
+                        "areaCMCDestino": "Área Médica",
+                        "documentacion": {
+                            "asunto": "Orden de internación",
+                            "fechaPase": "2026-01-18",
+                            "numero": "DOC007",
+                            "tipoDocumento": { "nombre": "Orden" },
+                            "cambioEstado": {
+                                "fechaHoraInicio": "2026-01-18T09:00:00",
+                                "fechaHoraFin": "",
+                                "estado": { "nombre": "ENVIADO" }
+                            }
+                        }
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "fecha": "2026-01-20",
+        "numeroBolsin": "BOL006",
+        "numeroPrecinto": "PREC006",
+        "peso": 31.5,
+        "comisionMedica": {
+            "codigo": "CM003",
+            "nombre": "PAMI",
+            "direccion": "Paseo Colón 901, Buenos Aires",
+            "email": "consultas@pami.org.ar",
+            "telefono": "+54 11 6349-4000"
+        },
+        "cambioEstadoBolsin": [
+            {
+                "fechaHoraInicio": "2026-01-20T09:00:00",
+                "fechaHoraFin": "",
+                "estado": { "nombre": "ENVIADO" }
+            }
+        ],
+        "remitos": [
+            {
+                "fecha": "2026-01-20",
+                "numero": 6001,
+                "estado": { "nombre": "ENVIADO" },
+                "detallesRemito": [
+                    {
+                        "areaCMCDestino": "Área Administrativa",
+                        "documentacion": {
+                            "asunto": "Certificado médico",
+                            "fechaPase": "2026-01-19",
+                            "numero": "DOC008",
+                            "tipoDocumento": { "nombre": "Certificado" },
+                            "cambioEstado": {
+                                "fechaHoraInicio": "2026-01-19T10:00:00",
+                                "fechaHoraFin": "",
+                                "estado": { "nombre": "ENVIADO" }
+                            }
+                        }
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "fecha": "2026-01-21",
+        "numeroBolsin": "BOL007",
+        "numeroPrecinto": "PREC007",
+        "peso": 29.8,
+        "comisionMedica": {
+            "codigo": "CM001",
+            "nombre": "OSDE",
+            "direccion": "Av. Santa Fe 1234, Buenos Aires",
+            "email": "contacto@osde.com",
+            "telefono": "+54 11 4000-0000"
+        },
+        "cambioEstadoBolsin": [
+            {
+                "fechaHoraInicio": "2026-01-21T08:45:00",
+                "fechaHoraFin": "",
+                "estado": { "nombre": "ENVIADO" }
+            }
+        ],
+        "remitos": [
+            {
+                "fecha": "2026-01-21",
+                "numero": 7001,
+                "estado": { "nombre": "ENVIADO" },
+                "detallesRemito": [
+                    {
+                        "areaCMCDestino": "Área Médica",
+                        "documentacion": {
+                            "asunto": "Receta médica",
+                            "fechaPase": "2026-01-20",
+                            "numero": "DOC009",
+                            "tipoDocumento": { "nombre": "Receta" },
+                            "cambioEstado": {
+                                "fechaHoraInicio": "2026-01-20T11:00:00",
+                                "fechaHoraFin": "",
+                                "estado": { "nombre": "ENVIADO" }
+                            }
+                        }
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "fecha": "2026-01-22",
+        "numeroBolsin": "BOL008",
+        "numeroPrecinto": "PREC008",
+        "peso": 27.4,
+        "comisionMedica": {
+            "codigo": "CM002",
+            "nombre": "IOMA",
+            "direccion": "Calle 50 567, La Plata",
+            "email": "info@ioma.gba.gov.ar",
+            "telefono": "+54 221 4224-4224"
+        },
+        "cambioEstadoBolsin": [
+            {
+                "fechaHoraInicio": "2026-01-22T07:00:00",
+                "fechaHoraFin": "",
+                "estado": { "nombre": "ENVIADO" }
+            }
+        ],
+        "remitos": [
+            {
+                "fecha": "2026-01-22",
+                "numero": 8001,
+                "estado": { "nombre": "ENVIADO" },
+                "detallesRemito": [
+                    {
+                        "areaCMCDestino": "Área Administrativa",
+                        "documentacion": {
+                            "asunto": "Presupuesto de internación",
+                            "fechaPase": "2026-01-21",
+                            "numero": "DOC010",
+                            "tipoDocumento": { "nombre": "Presupuesto" },
+                            "cambioEstado": {
+                                "fechaHoraInicio": "2026-01-21T09:00:00",
+                                "fechaHoraFin": "",
+                                "estado": { "nombre": "ENVIADO" }
+                            }
+                        }
+                    }
+                ]
+            }
+        ]
+    }
+]

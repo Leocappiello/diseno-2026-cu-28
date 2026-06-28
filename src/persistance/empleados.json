@@ -1,0 +1,50 @@
+[
+    {
+        "nombre": "Juan",
+        "apellido": "García López",
+        "email": "juan.garcia@empresa.com",
+        "comisionMedica": {
+            "codigo": "CM001",
+            "nombre": "OSDE",
+            "direccion": "Av. Santa Fe 1234, Buenos Aires",
+            "email": "contacto@osde.com",
+            "telefono": "+54 11 4000-0000"
+        }
+    },
+    {
+        "nombre": "María",
+        "apellido": "Rodríguez Martínez",
+        "email": "maria.rodriguez@empresa.com",
+        "comisionMedica": {
+            "codigo": "CM002",
+            "nombre": "IOMA",
+            "direccion": "Calle 50 567, La Plata",
+            "email": "info@ioma.gba.gov.ar",
+            "telefono": "+54 221 4224-4224"
+        }
+    },
+    {
+        "nombre": "Carlos",
+        "apellido": "Fernández Silva",
+        "email": "carlos.fernandez@empresa.com",
+        "comisionMedica": {
+            "codigo": "CM003",
+            "nombre": "PAMI",
+            "direccion": "Paseo Colón 901, Buenos Aires",
+            "email": "consultas@pami.org.ar",
+            "telefono": "+54 11 6349-4000"
+        }
+    },
+    {
+        "nombre": "Ana",
+        "apellido": "Pérez González",
+        "email": "ana.perez@empresa.com",
+        "comisionMedica": {
+            "codigo": "CM001",
+            "nombre": "OSDE",
+            "direccion": "Av. Santa Fe 1234, Buenos Aires",
+            "email": "contacto@osde.com",
+            "telefono": "+54 11 4000-0000"
+        }
+    }
+]

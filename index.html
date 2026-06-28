@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CU28 — Registrar Recepción de Bolsín</title>
+    <style>
+        :root {
+            --primary:   #1a56a4;
+            --secondary: #2980b9;
+            --success:   #1e8449;
+            --warning:   #d35400;
+            --danger:    #c0392b;
+            --bg:        #f0f4f9;
+            --card:      #ffffff;
+            --border:    #dce3ec;
+            --text:      #2c3e50;
+            --muted:     #6c7a89;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            font-size: 14px;
+        }
+
+        header {
+            background: var(--primary);
+            color: #fff;
+            padding: 0.9rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 6px rgba(0,0,0,.2);
+        }
+        header h1 { font-size: 1rem; font-weight: 600; }
+        .user-badge {
+            font-size: 0.82rem;
+            background: rgba(255,255,255,.18);
+            padding: .35rem .9rem;
+            border-radius: 20px;
+        }
+
+        main { max-width: 860px; margin: 2rem auto; padding: 0 1rem; }
+
+        section[data-step].hidden { display: none; }
+
+        .card {
+            background: var(--card);
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,.07);
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .step-header { display: flex; align-items: center; gap: .75rem; margin-bottom: 1.25rem; }
+        .step-badge {
+            width: 30px; height: 30px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: #fff;
+            font-size: .85rem; font-weight: 700;
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
+        }
+        .step-badge.alt { background: var(--warning); }
+        .step-header h2 { font-size: 1rem; font-weight: 600; }
+
+        .info-banner {
+            background: #e8f1fb;
+            border-left: 4px solid var(--secondary);
+            padding: .6rem .9rem;
+            border-radius: 0 6px 6px 0;
+            font-size: .82rem;
+            color: var(--muted);
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+        .info-banner strong { color: var(--text); }
+
+        .error-banner {
+            background: #fdf0f0;
+            border-left: 4px solid var(--danger);
+            padding: .6rem .9rem;
+            border-radius: 0 6px 6px 0;
+            font-size: .82rem;
+            color: var(--danger);
+            margin-bottom: 1rem;
+            display: none;
+        }
+        .error-banner.visible { display: block; }
+
+        /* Filtros A1/A2 */
+        .filtros {
+            display: flex;
+            gap: .5rem;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+            align-items: center;
+        }
+        .filtros input {
+            flex: 1;
+            min-width: 160px;
+            padding: .45rem .75rem;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: .85rem;
+            outline: none;
+        }
+        .filtros input:focus { border-color: var(--secondary); }
+        .filtros label { font-size: .78rem; color: var(--muted); white-space: nowrap; }
+
+        .btn {
+            padding: .55rem 1.2rem;
+            border: none; border-radius: 6px;
+            cursor: pointer; font-size: .88rem; font-weight: 500;
+            transition: filter .15s;
+        }
+        .btn:hover { filter: brightness(.9); }
+        .btn-primary { background: var(--primary); color: #fff; }
+        .btn-success { background: var(--success); color: #fff; }
+        .btn-danger  { background: var(--danger);  color: #fff; }
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--muted);
+        }
+        .btn-group { display: flex; gap: .5rem; margin-top: 1.25rem; flex-wrap: wrap; }
+
+        table { width: 100%; border-collapse: collapse; }
+        th {
+            background: var(--bg);
+            padding: .6rem .9rem;
+            text-align: left; font-size: .8rem; font-weight: 600;
+            color: var(--muted); border-bottom: 2px solid var(--border);
+        }
+        td { padding: .65rem .9rem; border-bottom: 1px solid var(--border); vertical-align: middle; }
+        tbody tr { cursor: pointer; transition: background .12s; }
+        tbody tr:hover  { background: #edf3fb; }
+        tbody tr.selected { background: #daeaf8; }
+        .empty-msg { text-align: center; color: var(--muted); padding: 1.2rem; }
+
+        .bolsin-info-bar {
+            display: flex; gap: 1.5rem; flex-wrap: wrap;
+            background: #edf3fb; padding: .6rem 1rem;
+            border-radius: 6px; margin-bottom: 1rem; font-size: .85rem;
+        }
+        .bolsin-info-bar span { color: var(--muted); }
+        .bolsin-info-bar strong { color: var(--text); }
+
+        .remito-card {
+            border: 1px solid var(--border); border-radius: 6px;
+            padding: .9rem; margin-bottom: .75rem;
+        }
+        .remito-card h4 { font-size: .85rem; color: var(--primary); margin-bottom: .6rem; }
+
+        /* Checkboxes A3 */
+        .doc-check-item {
+            display: flex; align-items: center; gap: .6rem;
+            padding: .45rem .5rem;
+            border-radius: 4px; cursor: pointer;
+            transition: background .12s;
+        }
+        .doc-check-item:hover { background: #f5f8ff; }
+        .doc-check-item input { accent-color: var(--success); width: 15px; height: 15px; cursor: pointer; }
+        .doc-check-item.unchecked span { color: var(--muted); text-decoration: line-through; }
+
+        .opcion-item {
+            display: flex; align-items: flex-start; gap: .7rem;
+            padding: .75rem; border: 1px solid var(--border);
+            border-radius: 6px; margin-bottom: .5rem; cursor: pointer;
+            transition: border-color .15s, background .15s;
+        }
+        .opcion-item:hover    { border-color: var(--secondary); background: #edf3fb; }
+        .opcion-item.selected { border-color: var(--primary);   background: #daeaf8; }
+        .opcion-item input { margin-top: 2px; accent-color: var(--primary); }
+
+        .tag {
+            display: inline-block; padding: .15rem .55rem;
+            border-radius: 12px; font-size: .78rem; font-weight: 600;
+        }
+        .tag-enviado  { background: #fdebd0; color: var(--warning); }
+        .tag-recibido { background: #d5f5e3; color: var(--success); }
+        .tag-pendiente { background: #fdebd0; color: var(--warning); }
+
+        .success-box { text-align: center; padding: 1.5rem 1rem; }
+        .success-icon { font-size: 2.8rem; margin-bottom: .75rem; }
+        .success-box h2 { font-size: 1.1rem; margin-bottom: 1rem; }
+        .result-line { margin: .4rem 0; font-size: .88rem; }
+
+        .resumen-parcial { margin-top: .75rem; }
+        .resumen-parcial p { font-size: .85rem; margin: .3rem 0; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Sistema de Gestión de Bolsines &mdash; CU28</h1>
+    <div class="user-badge">
+        CM: <strong id="cm-usuario">…</strong> &nbsp;|&nbsp; Usuario: <strong>Juan García</strong>
+    </div>
+</header>
+
+<main>
+
+    <!-- ① INICIO -->
+    <section data-step id="step-inicio">
+        <div class="card">
+            <div class="step-header">
+                <div class="step-badge">1</div>
+                <h2>Registrar Recepción de Bolsín</h2>
+            </div>
+            <div class="info-banner">
+                <strong>Actor:</strong> Encargado de Bolsines (EB) &nbsp;|&nbsp;
+                <strong>Objetivo:</strong> Registrar la recepción de un bolsín actualizando el estado de remitos y documentación.
+            </div>
+            <p style="color:var(--muted); margin-bottom:1.2rem; line-height:1.6">
+                Busca bolsines en estado <em>Enviado</em> para su comisión médica y registra la recepción según la situación correspondiente.
+            </p>
+            <button class="btn btn-primary" id="btn-iniciar">Registrar Recepción</button>
+        </div>
+    </section>
+
+    <!-- ② BOLSINES (incluye filtros A1 y A2) -->
+    <section data-step class="hidden" id="step-bolsines">
+        <div class="card">
+            <div class="step-header">
+                <div class="step-badge">2</div>
+                <h2>Bolsines disponibles</h2>
+            </div>
+            <div class="info-banner">
+                Bolsines en estado <strong>ENVIADO</strong> para la CM: <strong id="cm-filtro"></strong>.
+                Puede filtrar por precinto o CM origen, o seleccionar directamente del listado.
+            </div>
+
+            <!-- Filtros A1 y A2 -->
+            <div class="filtros">
+                <div>
+                    <label for="filtro-precinto">N° Precinto (A1)</label><br>
+                    <input type="text" id="filtro-precinto" placeholder="Ej: PREC001" />
+                </div>
+                <div>
+                    <label for="filtro-cm">CM Origen (A2)</label><br>
+                    <input type="text" id="filtro-cm" placeholder="Ej: OSDE" />
+                </div>
+                <div style="display:flex; gap:.4rem; align-self:flex-end">
+                    <button class="btn btn-primary" id="btn-filtrar">Filtrar</button>
+                    <button class="btn btn-outline" id="btn-limpiar-filtro">Limpiar</button>
+                </div>
+            </div>
+
+            <!-- Mensajes A1 / A2 -->
+            <div class="error-banner" id="error-filtro"></div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>N° Bolsín</th>
+                        <th>N° Precinto</th>
+                        <th>CM Origen</th>
+                        <th>Estado</th>
+                    </tr>
+                </thead>
+                <tbody id="tbody-bolsines">
+                    <tr><td colspan="4" class="empty-msg">Cargando…</td></tr>
+                </tbody>
+            </table>
+            <div class="btn-group">
+                <button class="btn btn-outline" id="btn-volver-inicio">Cancelar</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ③ REMITOS -->
+    <section data-step class="hidden" id="step-remitos">
+        <div class="card">
+            <div class="step-header">
+                <div class="step-badge">3</div>
+                <h2>Contenido del bolsín</h2>
+            </div>
+            <div class="info-banner">
+                Para cada remito se muestra el número y la documentación contenida (tipo y asunto).
+            </div>
+            <div id="detalle-bolsin"></div>
+            <div class="btn-group">
+                <button class="btn btn-primary" id="btn-ver-opciones">Ver opciones de recepción</button>
+                <button class="btn btn-outline" id="btn-volver-bolsines">Volver</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ④ OPCIONES -->
+    <section data-step class="hidden" id="step-opciones">
+        <div class="card">
+            <div class="step-header">
+                <div class="step-badge">4</div>
+                <h2>Seleccione la opción de recepción</h2>
+            </div>
+            <p style="color:var(--muted); margin-bottom:.9rem">
+                Indique la situación que corresponde al contenido del bolsín recibido:
+            </p>
+            <label class="opcion-item" id="op1">
+                <input type="radio" name="opcion" value="1" />
+                <span>El contenido del bolsín es <strong>igual al registrado</strong></span>
+            </label>
+            <label class="opcion-item" id="op2">
+                <input type="radio" name="opcion" value="2" />
+                <span><strong>No se recibe toda</strong> la documentación asociada a los remitos del bolsín <em style="color:var(--warning)">(A3)</em></span>
+            </label>
+            <label class="opcion-item" id="op3">
+                <input type="radio" name="opcion" value="3" />
+                <span>Existe documentación que <strong>no corresponde al destino</strong> <em style="color:var(--warning)">(A4)</em></span>
+            </label>
+            <label class="opcion-item" id="op4">
+                <input type="radio" name="opcion" value="4" />
+                <span>La documentación se debe <strong>redirigir a otra área</strong> <em style="color:var(--warning)">(A5)</em></span>
+            </label>
+            <div class="btn-group">
+                <button class="btn btn-primary" id="btn-ir-confirmacion">Continuar</button>
+                <button class="btn btn-outline" id="btn-volver-remitos">Volver</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ⑤ CONFIRMACIÓN -->
+    <section data-step class="hidden" id="step-confirmacion">
+        <div class="card">
+            <div class="step-header">
+                <div class="step-badge">5</div>
+                <h2>Confirmar registro</h2>
+            </div>
+            <div id="resumen-confirmacion"></div>
+            <p style="margin:.75rem 0; font-size:.9rem">¿Confirma el registro con la opción indicada?</p>
+            <div class="btn-group">
+                <button class="btn btn-success" id="btn-confirmar">Confirmar</button>
+                <!-- A6: no confirma → vuelve a opciones -->
+                <button class="btn btn-outline" id="btn-cancelar">No confirmar (A6)</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- A3: RECEPCIÓN PARCIAL — seleccionar docs recibidos -->
+    <section data-step class="hidden" id="step-parcial">
+        <div class="card">
+            <div class="step-header">
+                <div class="step-badge alt">A3</div>
+                <h2>Indicar documentación recibida</h2>
+            </div>
+            <div class="info-banner">
+                <strong>A3 — No se recibe toda la documentación.</strong>
+                Marque los documentos que SÍ fueron recibidos. Los desmarcados quedarán en estado pendiente.
+            </div>
+            <div id="lista-docs-parcial"></div>
+            <div class="btn-group">
+                <button class="btn btn-success" id="btn-confirmar-parcial">Confirmar recepción parcial</button>
+                <button class="btn btn-outline" id="btn-cancelar-parcial">Cancelar</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ⑥ RESULTADO EXITOSO -->
+    <section data-step class="hidden" id="step-resultado">
+        <div class="card">
+            <div class="success-box">
+                <div class="success-icon">✓</div>
+                <h2 id="resultado-titulo" style="color:var(--success)">Recepción registrada exitosamente</h2>
+                <div id="resultado-estados"></div>
+                <div class="btn-group" style="justify-content:center; margin-top:1.5rem">
+                    <button class="btn btn-primary" id="btn-nueva-recepcion">Nueva Recepción</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- A4 / A5: flujos info -->
+    <section data-step class="hidden" id="step-resultado-alt">
+        <div class="card">
+            <div class="step-header">
+                <div class="step-badge alt">!</div>
+                <h2>Flujo alternativo</h2>
+            </div>
+            <div id="resultado-alt-texto"></div>
+            <div class="btn-group">
+                <button class="btn btn-primary" id="btn-nueva-recepcion-alt">Nueva Recepción</button>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<script src="index.bundle.js"></script>
+</body>
+</html>
